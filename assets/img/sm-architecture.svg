@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="auto" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d9373"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a0"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="6" fill="#fbfcfd" stroke="#e6ebf1" stroke-width="1.5"/>
+  <text x="32" y="34" font-size="15" font-weight="700" fill="#1f2937">Blackwell SM 内部结构（4 分区 + 共享后端）</text>
+
+  <!-- 外层 SM -->
+  <rect x="24" y="48" width="790" height="384" rx="6" fill="#ffffff" stroke="#d7dee7" stroke-width="1.5"/>
+  <text x="40" y="70" font-size="13" font-weight="700" fill="#1f2937">SM（Streaming Multiprocessor）</text>
+
+  <!-- 分区 0 -->
+  <rect x="40" y="82" width="180" height="138" rx="6" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="52" y="102" font-size="12" font-weight="700" fill="#1f2937">分区 0</text>
+  <rect x="50" y="110" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="127" font-size="12" fill="#1f2937" text-anchor="middle">warp 调度器</text>
+  <rect x="50" y="144" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="161" font-size="12" fill="#1f2937" text-anchor="middle">派发单元</text>
+  <rect x="50" y="178" width="160" height="36" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="130" y="194" font-size="11" fill="#1f2937" text-anchor="middle">寄存器堆切片</text>
+  <text x="130" y="208" font-size="11" fill="#5b6673" text-anchor="middle">16K × 32bit</text>
+
+  <!-- 分区 1 -->
+  <rect x="232" y="82" width="180" height="138" rx="6" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="244" y="102" font-size="12" font-weight="700" fill="#1f2937">分区 1</text>
+  <rect x="242" y="110" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="322" y="127" font-size="12" fill="#1f2937" text-anchor="middle">warp 调度器</text>
+  <rect x="242" y="144" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="322" y="161" font-size="12" fill="#1f2937" text-anchor="middle">派发单元</text>
+  <rect x="242" y="178" width="160" height="36" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="322" y="194" font-size="11" fill="#1f2937" text-anchor="middle">寄存器堆切片</text>
+  <text x="322" y="208" font-size="11" fill="#5b6673" text-anchor="middle">16K × 32bit</text>
+
+  <!-- 分区 2 -->
+  <rect x="424" y="82" width="180" height="138" rx="6" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="436" y="102" font-size="12" font-weight="700" fill="#1f2937">分区 2</text>
+  <rect x="434" y="110" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="514" y="127" font-size="12" fill="#1f2937" text-anchor="middle">warp 调度器</text>
+  <rect x="434" y="144" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="514" y="161" font-size="12" fill="#1f2937" text-anchor="middle">派发单元</text>
+  <rect x="434" y="178" width="160" height="36" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="514" y="194" font-size="11" fill="#1f2937" text-anchor="middle">寄存器堆切片</text>
+  <text x="514" y="208" font-size="11" fill="#5b6673" text-anchor="middle">16K × 32bit</text>
+
+  <!-- 分区 3 -->
+  <rect x="616" y="82" width="180" height="138" rx="6" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="628" y="102" font-size="12" font-weight="700" fill="#1f2937">分区 3</text>
+  <rect x="626" y="110" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="706" y="127" font-size="12" fill="#1f2937" text-anchor="middle">warp 调度器</text>
+  <rect x="626" y="144" width="160" height="26" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="706" y="161" font-size="12" fill="#1f2937" text-anchor="middle">派发单元</text>
+  <rect x="626" y="178" width="160" height="36" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="706" y="194" font-size="11" fill="#1f2937" text-anchor="middle">寄存器堆切片</text>
+  <text x="706" y="208" font-size="11" fill="#5b6673" text-anchor="middle">16K × 32bit</text>
+
+  <!-- 发射箭头 -->
+  <line x1="130" y1="222" x2="130" y2="250" stroke="#0d9373" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="322" y1="222" x2="322" y2="250" stroke="#0d9373" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="514" y1="222" x2="514" y2="250" stroke="#0d9373" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="706" y1="222" x2="706" y2="250" stroke="#0d9373" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- 共享后端单元 -->
+  <rect x="40" y="254" width="190" height="74" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="135" y="284" font-size="12" fill="#1f2937" text-anchor="middle">FP32 CUDA 核心</text>
+  <text x="135" y="306" font-size="11" fill="#5b6673" text-anchor="middle">×128</text>
+
+  <rect x="239" y="254" width="100" height="74" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="289" y="289" font-size="12" fill="#1f2937" text-anchor="middle">INT32</text>
+  <text x="289" y="309" font-size="11" fill="#5b6673" text-anchor="middle">×64</text>
+
+  <rect x="348" y="254" width="210" height="74" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="453" y="284" font-size="12" fill="#1f2937" text-anchor="middle">Tensor Core ×4</text>
+  <text x="453" y="306" font-size="11" fill="#5b6673" text-anchor="middle">（第五代）</text>
+
+  <rect x="567" y="254" width="130" height="74" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="632" y="284" font-size="12" fill="#1f2937" text-anchor="middle">LD/ST 单元</text>
+  <text x="632" y="306" font-size="11" fill="#5b6673" text-anchor="middle">×16</text>
+
+  <rect x="706" y="254" width="90" height="74" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="751" y="289" font-size="12" fill="#1f2937" text-anchor="middle">SFU</text>
+  <text x="751" y="309" font-size="11" fill="#5b6673" text-anchor="middle">×16</text>
+
+  <line x1="418" y1="330" x2="418" y2="342" stroke="#8a94a0" stroke-width="1.5" marker-end="url(#agy)"/>
+
+  <!-- 共享存储 -->
+  <rect x="40" y="344" width="486" height="66" rx="6" fill="#f4f7fa" stroke="#d7dee7" stroke-width="1.5"/>
+  <text x="56" y="370" font-size="13" fill="#1f2937">L1 / 共享内存 256 KB</text>
+  <text x="56" y="392" font-size="11" fill="#5b6673">最多 227 KB 可配为 SMEM（每块内线程共享）</text>
+
+  <rect x="538" y="344" width="258" height="66" rx="6" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="554" y="370" font-size="13" fill="#1f2937">TMEM 256 KB</text>
+  <text x="554" y="392" font-size="11" fill="#5b6673">Tensor Core 专用张量内存</text>
+
+  <!-- 右侧注释 -->
+  <rect x="826" y="82" width="110" height="246" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="881" y="118" font-size="12" fill="#1f2937" text-anchor="middle">每周期最多</text>
+  <text x="881" y="142" font-size="12" font-weight="700" fill="#0d9373" text-anchor="middle">4 个 warp</text>
+  <text x="881" y="166" font-size="12" fill="#1f2937" text-anchor="middle">并行发射</text>
+  <rect x="845" y="186" width="14" height="14" rx="3" fill="#0d9373"/>
+  <rect x="865" y="186" width="14" height="14" rx="3" fill="#0d9373"/>
+  <rect x="885" y="186" width="14" height="14" rx="3" fill="#0d9373"/>
+  <rect x="905" y="186" width="14" height="14" rx="3" fill="#0d9373"/>
+  <text x="881" y="224" font-size="11" fill="#5b6673" text-anchor="middle">4 个分区各 1 个</text>
+  <text x="881" y="248" font-size="11" fill="#5b6673" text-anchor="middle">互不等待</text>
+
+  <!-- 图例 -->
+  <line x1="32" y1="448" x2="62" y2="448" stroke="#0d9373" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="70" y="452" font-size="12" fill="#1f2937">每个分区每周期可发射 1 个 warp</text>
+
+  <line x1="32" y1="478" x2="62" y2="478" stroke="#8a94a0" stroke-width="1.5" marker-end="url(#agy)"/>
+  <text x="70" y="482" font-size="12" fill="#5b6673">4 个分区共享后端单元与 L1/SMEM；寄存器堆按分区私有</text>
+
+  <text x="32" y="512" font-size="11" fill="#8a94a0">每 SM 最多 64 个 warp / 2048 线程（示意，随架构微调）</text>
+</svg>
