@@ -942,7 +942,7 @@ __global__ void blur2d(const float* in, float* out, int W, int H) {
   </div>
 </div>
 <h3 id="sec2-6">2.6 网格上限与大尺寸数据的处理方案</h3>
-<p>现代 GPU 的网格维度上限为：**X 维最多 <code>2,147,483,647</code>（<code>2^31 - 1</code>）块，Y 和 Z 维最多 <code>65,535</code> 块**。许多老旧资料里提到的“单维 65,535 块限制”仅适用于 Y/Z 维（X 维的 65,535 限制早在 Compute Capability 1.x 时代就已解除）。</p>
+<p>现代 GPU 的网格维度上限为：<strong>X 维最多 <code>2,147,483,647</code>（<code>2^31 - 1</code>）块，Y 和 Z 维最多 <code>65,535</code> 块</strong>。许多老旧资料里提到的“单维 65,535 块限制”仅适用于 Y/Z 维（X 维的 65,535 限制早在 Compute Capability 1.x 时代就已解除）。</p>
 <div class="table-wrap">
 <table>
 <thead><tr>
@@ -2248,7 +2248,7 @@ cudaMemcpyToSymbol(c_scale, &amp;host_scale, sizeof(float));
 
 // 反例：同 warp 读取 c_ln_gamma[i] 等不同地址时，常量缓存会串行处理，最差退化为 32 趟
 </code></pre>
-<p>因此常量内存的使用边界非常明确：**只有当同一 warp 的所有 lane 读取同一地址（或极少数几个地址）时才使用 <code>__constant__</code>**。如果每个线程按 <code>threadIdx.x</code> 索引不同的表项，直接走全局内存合并访问或放进共享内存会快得多。</p>
+<p>因此常量内存的使用边界非常明确：<strong>只有当同一 warp 的所有 lane 读取同一地址（或极少数几个地址）时才使用 <code>__constant__</code></strong>。如果每个线程按 <code>threadIdx.x</code> 索引不同的表项，直接走全局内存合并访问或放进共享内存会快得多。</p>
 <h3 id="sec4-5">4.5 TMEM：Blackwell 专用的 Tensor Memory</h3>
 <p>TMEM（Tensor Memory）是 Blackwell 架构新增的片上存储，每 SM 容量为 256 KB，组织形式固定为 <strong>128 lane × 512 column × 32 位</strong>，专供第五代 Tensor Core 的 <code>tcgen05.*</code> 指令使用。</p>
 <p>TMEM 最显著的特点是<strong>不可指针寻址</strong>。它不在通用内存地址空间内，无法用常规指针解引用读写。数据必须由 TMA 从全局内存搬入共享内存，再由 <code>tcgen05</code> 数据搬运指令在共享内存与 TMEM 之间隐式流转。</p>
@@ -2742,7 +2742,7 @@ ncu --metrics dram__bytes_read.sum,dram__bytes_write.sum ./um_demo
 </table>
 </div>
 <h3 id="sec5-2">5.2 工具分工：先用 <code>nsys</code> 定位，再用 <code>ncu</code> 归因</h3>
-<p><code>nsys</code>（Nsight Systems）和 <code>ncu</code>（Nsight Compute）解决的是不同层次的问题，标准排查流程永远是**先用 <code>nsys</code> 圈出耗时异常的区间，再用 <code>ncu</code> 深挖具体内核**。</p>
+<p><code>nsys</code>（Nsight Systems）和 <code>ncu</code>（Nsight Compute）解决的是不同层次的问题，标准排查流程永远是<strong>先用 <code>nsys</code> 圈出耗时异常的区间，再用 <code>ncu</code> 深挖具体内核</strong>。</p>
 <div class="table-wrap">
 <table>
 <thead><tr>
@@ -2837,7 +2837,7 @@ ncu --target-processes all \
 </div>
 <h3 id="sec5-3">5.3 warp 停顿原因分类与执行效率</h3>
 <p>面对 <code>ncu</code> 的 <code>WarpStateStats</code> 报告，原则是<strong>只关注占比最高的那一两项停顿原因</strong>，针对性优化：</p>
-<ul><li>**<code>long scoreboard</code>**：等待全局或本地内存返回（约 500–1,000 周期）→ 提高占用率、合并全局访存、将复用数据搬入共享内存、增加指令级并行（ILP）。</li><li>**<code>short scoreboard</code>（MIO 依赖）**：等待共享内存或 MIO 队列返回（约 20–30 周期）→ 消除 bank 冲突、减少共享内存访问次数、使用 <code>float4</code> 向量化加载。</li><li>**<code>wait</code>（执行依赖）**：等待前序算术指令写回操作数 → 循环展开、拆分为多路独立累加器提升 ILP。</li><li>**<code>barrier</code>**：块内部分 warp 进度落后，拖慢整体同步 → 减少 <code>__syncthreads()</code> 次数、缩小线程块或细化阶段。</li><li>**<code>not selected</code>**：warp 已就绪，仅因其他 warp 被优先发射而排队 → 属于正常状态，说明当前并发 warp 充足，无需优化。</li><li>**<code>mio throttle</code>**：MIO 指令队列打满 → 降低共享内存或 SFU 指令密度。</li><li>**<code>lg throttle</code>**：全局访存队列打满 → 合并访存指令（如用 <code>float4</code> 减少总请求数）。</li><li>**<code>math pipe throttle</code>**：算术流水线打满 → 正向信号，说明已接近算力上限。</li><li>**<code>no instruction</code>**：指令缓存未命中 → 精简内核代码体积、避免过度循环展开。</li><li>**<code>imc miss</code>**：常量缓存未命中（通常是随机索引导致）→ 改用 <code>__ldg</code> 或普通全局内存读取。</li><li>**<code>drain</code>**：内核退出前等待在途访存收尾 → 可忽略。</li></ul>
+<ul><li><strong><code>long scoreboard</code></strong>：等待全局或本地内存返回（约 500–1,000 周期）→ 提高占用率、合并全局访存、将复用数据搬入共享内存、增加指令级并行（ILP）。</li><li><strong><code>short scoreboard</code>（MIO 依赖）</strong>：等待共享内存或 MIO 队列返回（约 20–30 周期）→ 消除 bank 冲突、减少共享内存访问次数、使用 <code>float4</code> 向量化加载。</li><li><strong><code>wait</code>（执行依赖）</strong>：等待前序算术指令写回操作数 → 循环展开、拆分为多路独立累加器提升 ILP。</li><li><strong><code>barrier</code></strong>：块内部分 warp 进度落后，拖慢整体同步 → 减少 <code>__syncthreads()</code> 次数、缩小线程块或细化阶段。</li><li><strong><code>not selected</code></strong>：warp 已就绪，仅因其他 warp 被优先发射而排队 → 属于正常状态，说明当前并发 warp 充足，无需优化。</li><li><strong><code>mio throttle</code></strong>：MIO 指令队列打满 → 降低共享内存或 SFU 指令密度。</li><li><strong><code>lg throttle</code></strong>：全局访存队列打满 → 合并访存指令（如用 <code>float4</code> 减少总请求数）。</li><li><strong><code>math pipe throttle</code></strong>：算术流水线打满 → 正向信号，说明已接近算力上限。</li><li><strong><code>no instruction</code></strong>：指令缓存未命中 → 精简内核代码体积、避免过度循环展开。</li><li><strong><code>imc miss</code></strong>：常量缓存未命中（通常是随机索引导致）→ 改用 <code>__ldg</code> 或普通全局内存读取。</li><li><strong><code>drain</code></strong>：内核退出前等待在途访存收尾 → 可忽略。</li></ul>
 <p><strong>warp 执行效率</strong>（<code>smsp__thread_inst_executed_per_inst_executed.ratio / 32</code>）反映的是每条发射指令中实际干活的 lane 比例：</p>
 <div class="table-wrap">
 <table>
