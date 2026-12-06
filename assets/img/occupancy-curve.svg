@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="auto" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="960" height="500" rx="6" fill="#fbfcfd" stroke="#e6ebf1" stroke-width="1.5"/>
+  <text x="32" y="34" font-size="15" font-weight="700" fill="#1f2937">占用率被三个上限同时夹击</text>
+  <line x1="90" y1="302.5" x2="640" y2="302.5" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="90" y1="225.0" x2="640" y2="225.0" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="90" y1="147.5" x2="640" y2="147.5" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="90" y1="70.0" x2="640" y2="70.0" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="90" y1="70" x2="90" y2="380" stroke="#d7dee7" stroke-width="1.5"/>
+  <line x1="90" y1="380" x2="640" y2="380" stroke="#d7dee7" stroke-width="1.5"/>
+  <text x="82" y="74.0" font-size="11" fill="#8a94a0" text-anchor="end">100%</text>
+  <text x="82" y="151.5" font-size="11" fill="#8a94a0" text-anchor="end">75%</text>
+  <text x="82" y="229.0" font-size="11" fill="#8a94a0" text-anchor="end">50%</text>
+  <text x="82" y="306.5" font-size="11" fill="#8a94a0" text-anchor="end">25%</text>
+  <text x="82" y="384.0" font-size="11" fill="#8a94a0" text-anchor="end">0%</text>
+  <text x="90.0" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">16</text>
+  <text x="126.8" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">32</text>
+  <text x="200.5" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">64</text>
+  <text x="274.1" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">96</text>
+  <text x="347.7" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">128</text>
+  <text x="421.4" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">160</text>
+  <text x="495.0" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">192</text>
+  <text x="568.7" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">224</text>
+  <text x="640.0" y="400" font-size="11" fill="#8a94a0" text-anchor="middle">255</text>
+  <text x="365" y="428" font-size="12" fill="#5b6673" text-anchor="middle">每线程寄存器数（regs / thread）</text>
+  <text transform="rotate(-90 62 225)" x="62" y="225" font-size="12" fill="#5b6673" text-anchor="middle">占用率 %</text>
+  <line x1="90" y1="70.0" x2="640" y2="70.0" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M90.0,70.0 L108.4,70.0 L108.4,70.0 L126.8,70.0 L126.8,70.0 L145.2,70.0 L145.2,132.0 L163.6,132.0 L163.6,173.3 L182.1,173.3 L182.1,202.9 L200.5,202.9 L200.5,225.0 L237.3,225.0 L237.3,256.0 L274.1,256.0 L274.1,276.7 L310.9,276.7 L310.9,291.4 L347.7,291.4 L347.7,302.5 L384.6,302.5 L384.6,311.1 L421.4,311.1 L421.4,318.0 L495.0,318.0 L495.0,328.3 L568.7,328.3 L568.7,335.7 L640.0,335.7 L640.0,341.1" fill="none" stroke="#0d9373" stroke-width="2.5"/>
+  <path d="M90.0,186.2 L108.4,186.2 L108.4,186.2 L126.8,186.2 L126.8,186.2 L145.2,186.2 L145.2,186.2 L163.6,186.2 L163.6,186.2 L182.1,186.2 L182.1,202.9 L200.5,202.9 L200.5,225.0 L237.3,225.0 L237.3,256.0 L274.1,256.0 L274.1,276.7 L310.9,276.7 L310.9,291.4 L347.7,291.4 L347.7,302.5 L384.6,302.5 L384.6,311.1 L421.4,311.1 L421.4,318.0 L495.0,318.0 L495.0,328.3 L568.7,328.3 L568.7,335.7 L640.0,335.7 L640.0,341.1" fill="none" stroke="#1f2937" stroke-width="4"/>
+  <line x1="90" y1="186.2" x2="640" y2="186.2" stroke="#3b82f6" stroke-width="2" stroke-dasharray="9 6"/>
+  <line x1="126.8" y1="70.0" x2="126.8" y2="380.0" stroke="#8a94a0" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="347.7" y1="302.5" x2="347.7" y2="380.0" stroke="#8a94a0" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="126.8" cy="70.0" r="4.5" fill="#ffffff" stroke="#0d9373" stroke-width="2"/>
+  <circle cx="347.7" cy="302.5" r="4.5" fill="#ffffff" stroke="#0d9373" stroke-width="2"/>
+  <text x="134.8" y="62" font-size="11" fill="#1f2937">32 寄存器 → 100%</text>
+  <text x="355.7" y="350" font-size="11" fill="#1f2937">128 寄存器 → 25%</text>
+  <text x="300" y="205" font-size="11" fill="#5b6673">实际占用率被最紧的那条线压住</text>
+  <text x="330" y="178" font-size="11" fill="#3b82f6">SMEM 上限 62.5%（48 KB/块）</text>
+  <rect x="652" y="70" width="288" height="190" rx="6" fill="#ffffff" stroke="#d7dee7" stroke-width="1.5"/>
+  <text x="668" y="94" font-size="12" font-weight="700" fill="#1f2937">图例</text>
+  <line x1="668" y1="118" x2="704" y2="118" stroke="#0d9373" stroke-width="2.5"/>
+  <text x="714" y="122" font-size="11" fill="#1f2937">寄存器约束（阶梯）</text>
+  <line x1="668" y1="148" x2="704" y2="148" stroke="#3b82f6" stroke-width="2"/>
+  <text x="714" y="152" font-size="11" fill="#1f2937">共享内存约束（48 KB/块）</text>
+  <line x1="668" y1="178" x2="704" y2="178" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="714" y="182" font-size="11" fill="#1f2937">块数上限（32 块/SM）</text>
+  <line x1="668" y1="208" x2="704" y2="208" stroke="#1f2937" stroke-width="4"/>
+  <text x="714" y="212" font-size="11" fill="#1f2937">实际占用率 = 三者取最小</text>
+  <text x="668" y="240" font-size="11" fill="#8a94a0">三条线谁最低，谁说了算</text>
+  <text x="32" y="456" font-size="11" fill="#8a94a0">数值为示意：寄存器文件 64K/SM、线程上限 2048，实测请用 ncu 的 achieved_occupancy</text>
+</svg>
