@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" height="auto" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b5cf6"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="540" rx="6" fill="#fbfcfd" stroke="#e6ebf1" stroke-width="1.5"/>
+  <text x="32" y="34" font-size="15" font-weight="700" fill="#1f2937">存储层次：容量 / 延迟 / 带宽逐级放大</text>
+
+  <!-- 金字塔 -->
+  <rect x="210" y="70" width="200" height="68" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="310" y="98" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">寄存器</text>
+  <text x="310" y="120" font-size="11" fill="#5b6673" text-anchor="middle">每线程 ≤255 个 · ~0 周期</text>
+
+  <rect x="170" y="146" width="280" height="68" rx="6" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="310" y="174" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">共享内存 / L1</text>
+  <text x="310" y="196" font-size="11" fill="#5b6673" text-anchor="middle">256 KB / SM · ~20–30 周期</text>
+
+  <rect x="130" y="222" width="360" height="68" rx="6" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="310" y="250" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">L2 缓存</text>
+  <text x="310" y="272" font-size="11" fill="#5b6673" text-anchor="middle">~60 MB · ~200 周期</text>
+
+  <rect x="90" y="298" width="440" height="68" rx="6" fill="#fff5e6" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="310" y="326" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">HBM3e 显存</text>
+  <text x="310" y="348" font-size="11" fill="#5b6673" text-anchor="middle">192 GB · ~400–800 周期</text>
+
+  <rect x="50" y="374" width="520" height="68" rx="6" fill="#f4f7fa" stroke="#d7dee7" stroke-width="1.5"/>
+  <text x="310" y="402" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">主机内存 LPDDR5X</text>
+  <text x="310" y="424" font-size="11" fill="#5b6673" text-anchor="middle">最高 960 GB · NVLink-C2C 900 GB/s 双向</text>
+
+  <!-- 右侧带宽 -->
+  <text x="592" y="62" font-size="11" fill="#8a94a0">相对带宽</text>
+  <text x="592" y="108" font-size="11" fill="#0d9373">~40 TB/s</text>
+  <text x="592" y="184" font-size="11" fill="#3b82f6">~30 TB/s</text>
+  <text x="592" y="260" font-size="11" fill="#8b5cf6">~8 TB/s</text>
+  <text x="592" y="336" font-size="11" fill="#f59e0b">~1.55 TB/s</text>
+  <text x="592" y="412" font-size="11" fill="#5b6673">~0.9 TB/s</text>
+
+  <!-- TMEM 面板 -->
+  <rect x="704" y="70" width="232" height="372" rx="6" fill="#ffffff" stroke="#d7dee7" stroke-width="1.5"/>
+  <text x="720" y="92" font-size="12" font-weight="700" fill="#1f2937">TMEM 专用通路</text>
+
+  <rect x="720" y="106" width="200" height="64" rx="6" fill="#f3eeff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="820" y="134" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">TMEM 256 KB</text>
+  <text x="820" y="156" font-size="11" fill="#5b6673" text-anchor="middle">每 SM 的张量内存</text>
+
+  <line x1="745" y1="172" x2="745" y2="244" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ap)"/>
+  <text x="765" y="206" font-size="11" fill="#5b6673">不可指针寻址</text>
+  <text x="765" y="228" font-size="11" fill="#5b6673">仅 tcgen05 指令可访问</text>
+
+  <rect x="720" y="248" width="200" height="58" rx="6" fill="#e6f5f1" stroke="#0d9373" stroke-width="1.5"/>
+  <text x="820" y="274" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">Tensor Core</text>
+  <text x="820" y="294" font-size="11" fill="#5b6673" text-anchor="middle">C = A × B</text>
+
+  <text x="720" y="338" font-size="11" fill="#5b6673">累加器常驻 TMEM</text>
+  <text x="720" y="358" font-size="11" fill="#5b6673">省去每步写回 HBM</text>
+  <text x="720" y="386" font-size="11" fill="#8a94a0">带宽极高，但只能</text>
+  <text x="720" y="404" font-size="11" fill="#8a94a0">按矩阵指令搬运</text>
+
+  <!-- 底部注释 -->
+  <text x="32" y="478" font-size="12" fill="#1f2937">越往下容量越大、越慢；优化的本质就是把访问往上层推</text>
+  <text x="32" y="502" font-size="11" fill="#8a94a0">延迟为量级估计，随访问模式、并发度与命中率变化</text>
+</svg>
