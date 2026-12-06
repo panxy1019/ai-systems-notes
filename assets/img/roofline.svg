@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="auto" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a0"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="520" rx="6" fill="#fbfcfd" stroke="#e6ebf1" stroke-width="1.5"/>
+  <text x="32" y="34" font-size="15" font-weight="700" fill="#1f2937">Roofline：算力上限与带宽上限的交点决定一切</text>
+
+  <!-- 网格 -->
+  <line x1="110" y1="332.5" x2="820" y2="332.5" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="110" y1="245" x2="820" y2="245" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="110" y1="157.5" x2="820" y2="157.5" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="252" y1="70" x2="252" y2="420" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="394" y1="70" x2="394" y2="420" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="536" y1="70" x2="536" y2="420" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+  <line x1="678" y1="70" x2="678" y2="420" stroke="#e6ebf1" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+
+  <!-- 轴 -->
+  <line x1="110" y1="70" x2="110" y2="420" stroke="#d7dee7" stroke-width="1.5"/>
+  <line x1="110" y1="420" x2="820" y2="420" stroke="#d7dee7" stroke-width="1.5"/>
+
+  <text x="100" y="424" font-size="11" fill="#8a94a0" text-anchor="end">1</text>
+  <text x="100" y="336.5" font-size="11" fill="#8a94a0" text-anchor="end">10</text>
+  <text x="100" y="249" font-size="11" fill="#8a94a0" text-anchor="end">100</text>
+  <text x="100" y="161.5" font-size="11" fill="#8a94a0" text-anchor="end">1000</text>
+  <text x="100" y="74" font-size="11" fill="#8a94a0" text-anchor="end">10000</text>
+
+  <text x="110" y="440" font-size="11" fill="#8a94a0" text-anchor="middle">0.1</text>
+  <text x="252" y="440" font-size="11" fill="#8a94a0" text-anchor="middle">1</text>
+  <text x="394" y="440" font-size="11" fill="#8a94a0" text-anchor="middle">10</text>
+  <text x="536" y="440" font-size="11" fill="#8a94a0" text-anchor="middle">100</text>
+  <text x="678" y="440" font-size="11" fill="#8a94a0" text-anchor="middle">1000</text>
+  <text x="820" y="440" font-size="11" fill="#8a94a0" text-anchor="middle">10000</text>
+
+  <text x="465" y="466" font-size="12" fill="#5b6673" text-anchor="middle">算术强度（FLOP / Byte）</text>
+  <text transform="rotate(-90 74 245)" x="74" y="245" font-size="12" fill="#5b6673" text-anchor="middle">性能（TFLOPS）</text>
+
+  <!-- 斜线与水平线 -->
+  <line x1="123.8" y1="420" x2="642.5" y2="100.4" stroke="#0d9373" stroke-width="2.5"/>
+  <line x1="642.5" y1="100.4" x2="820" y2="100.4" stroke="#3b82f6" stroke-width="2.5"/>
+
+  <text x="150" y="96" font-size="12" fill="#0d9373">受限于访存（Memory Bound）</text>
+  <text x="652" y="122" font-size="12" fill="#3b82f6">受限于计算（Compute Bound）</text>
+  <text x="306" y="392" font-size="11" fill="#0d9373">斜线 = 8 TB/s 带宽上限</text>
+  <line x1="300" y1="384" x2="300" y2="318" stroke="#0d9373" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- 拐点 -->
+  <circle cx="642.5" cy="100.4" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="630" y1="66" x2="640" y2="92" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="450" y="58" font-size="11" fill="#dc2626">拐点 = 4500 / 8 ≈ 562 FLOP/Byte</text>
+
+  <!-- 三个内核 -->
+  <circle cx="166.5" cy="393.7" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="200" y1="180" x2="172" y2="386" stroke="#8a94a0" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#agy)"/>
+  <text x="150" y="150" font-size="11" fill="#1f2937">elementwise（AI ≈ 0.25）</text>
+  <text x="150" y="170" font-size="11" fill="#5b6673">优化：合并访存 / 提高数据复用</text>
+
+  <circle cx="493.3" cy="192.3" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="500" y="215" font-size="11" fill="#1f2937">attention（AI ≈ 50）</text>
+  <text x="500" y="235" font-size="11" fill="#5b6673">优化：KV 复用 / 分块 / 提高算强</text>
+
+  <circle cx="720.7" cy="100.4" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="672" y="152" font-size="11" fill="#1f2937">GEMM（AI ≈ 2000）</text>
+  <text x="672" y="172" font-size="11" fill="#5b6673">已贴算力上限 → 换更低精度</text>
+
+  <text x="32" y="492" font-size="11" fill="#8a94a0">斜线 = 8 TB/s 带宽；水平线 = 4.5 PFLOPS dense BF16；两者交于拐点，拐点左侧加算力无效</text>
+</svg>
