@@ -3065,11 +3065,16 @@ myKernel&lt;&lt;&lt;gridSize, bestBlockSize, dynSmemBytes&gt;&gt;&gt;(d_A, d_B, 
 </figure>
 <figure>
   <div class="imgbox"><img src="../assets/img/roofline-classic.png" alt="图 6-10"></div>
-  <figcaption><b>图 6-10</b>　经典 Roofline 模型：横轴是算术强度 AI（FLOP/Byte，对数刻度），纵轴是可达性能（GFLOP/s，对数刻度）。水平线是计算能力上限（Compute Roof），斜线斜率等于机器带宽 BW；两者交点即拐点 AI* = P/BW，是内存受限区与计算受限区的分界。图中标出了向量加法（低 AI）、卷积与矩阵-向量乘（中等 AI）、GEMM（高 AI）的落点——算术强度越高，越容易接近计算上限。</figcaption>
+  <figcaption><b>图 6-10</b>　经典 Roofline 模型（示例 GPU：峰值算力 100 TFLOP/s、显存带宽 2 TB/s，拐点 = 100 ÷ 2 = 50 FLOP/Byte）。横轴是算术强度 AI（FLOP/Byte），纵轴是计算性能 P（TFLOP/s），均为双对数坐标；斜线是带宽上限 P = AI × 2 TB/s，水平线是计算上限 100 TFLOP/s。AI 低于 50 时受带宽限制，提高数据复用才能抬高上限；AI 达到或超过 50 后由计算峰值封顶。图中标出了向量加法、卷积、矩阵-向量乘、矩阵乘法与优化后 GEMM 的落点（数值为教学示例）。</figcaption>
 </figure>
 <p>内核的理论可达性能上限由以下不等式给出：</p>
 <p><code>可达性能 &lt;= min(峰值算力, 峰值带宽 × 算术强度)</code></p>
 <p>在斜线段（带宽受限区）内，性能随算术强度线性增长。以 8 TB/s 带宽的向量加法为例，其理论性能天花板仅为 <code>8 TB/s × 0.083 = 0.66 TFLOPS</code>。</p>
+<p>把带宽按存储层级展开，同一个算子会同时受到 L1、L2、HBM 三层的约束，实际可达性能取所有上限中的最小值：</p>
+<figure>
+  <div class="imgbox"><img src="../assets/img/roofline-hierarchical.png" alt="图 6-11"></div>
+  <figcaption><b>图 6-11</b>　分层 Roofline 模型：同一个算子在不同存储层级上的带宽约束不同，实际可达性能取所有上限中的最小值。示例的计算上限为 100 TFLOP/s；该算子对 L1 的算术强度为 2（L1 带宽 20 TB/s → 上限 40 TFLOP/s），对 L2 为 10（5 TB/s → 50 TFLOP/s），对 HBM 为 100（2 TB/s → 200 TFLOP/s）。min(100, 40, 50, 200) = 40 TFLOP/s，瓶颈在 L1——只看 HBM 的经典 Roofline 会高估这个算子的可达性能。图中示例性能 32 TFLOP/s 低于该上限（数值为教学示例）。</figcaption>
+</figure>
 <h3 id="sec6-2">6.2 拐点：峰值算力与峰值带宽的比值</h3>
 <p>Roofline 的拐点（ridge point）等于硬件峰值算力除以峰值带宽：</p>
 <p><code>ridge = 4.5 × 10^15 FLOP/s ÷ 8 × 10^12 B/s ≈ 562 FLOP/Byte</code>（FP8 dense 口径）</p>
