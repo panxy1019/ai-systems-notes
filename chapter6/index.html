@@ -3064,8 +3064,8 @@ myKernel&lt;&lt;&lt;gridSize, bestBlockSize, dynSmemBytes&gt;&gt;&gt;(d_A, d_B, 
   <figcaption><b>图 6-9</b>　朴素注意力与 FlashAttention 的 HBM 读写流量、算术强度对照（课堂讲义）。朴素实现把 S 和 P 两个 S×S 矩阵写回 HBM 再读回，流量为 8Sd + 8S²，长序列下算术强度被头维度 d 封顶（→ d/2）；理想单次搬运的 FlashAttention 只读写 Q、K、V、O 各一次，流量 8Sd，AI = S/2；按 16Sd 计入分块复读后 AI = S/4，仍随序列长度 S 线性增长。这正是长序列注意力能脱离 O(S²) 流量、从 Roofline 斜线区移向算力受限区的原因。</figcaption>
 </figure>
 <figure>
-  <div class="imgbox"><img src="../assets/img/roofline.svg" alt="图 6-10"></div>
-  <figcaption><b>图 6-10</b>　横轴是算术强度（对数刻度，FLOP/Byte），纵轴是可达性能（FLOPS）。斜线斜率等于峰值带宽；水平线高度等于峰值算力；交点横坐标等于两者之比。</figcaption>
+  <div class="imgbox"><img src="../assets/img/roofline-classic.png" alt="图 6-10"></div>
+  <figcaption><b>图 6-10</b>　经典 Roofline 模型：横轴是算术强度 AI（FLOP/Byte，对数刻度），纵轴是可达性能（GFLOP/s，对数刻度）。水平线是计算能力上限（Compute Roof），斜线斜率等于机器带宽 BW；两者交点即拐点 AI* = P/BW，是内存受限区与计算受限区的分界。图中标出了向量加法（低 AI）、卷积与矩阵-向量乘（中等 AI）、GEMM（高 AI）的落点——算术强度越高，越容易接近计算上限。</figcaption>
 </figure>
 <p>内核的理论可达性能上限由以下不等式给出：</p>
 <p><code>可达性能 &lt;= min(峰值算力, 峰值带宽 × 算术强度)</code></p>
